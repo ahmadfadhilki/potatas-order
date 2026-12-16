@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F4C95D">
+<title>Online Order POTATAS</title>
+<meta name="description" content="Online Order POTATAS: Mash it. Top it. Love it. Parking Lot FSKTM, UTHM, 9 &amp; 10 Disember 2026.">
+<link rel="icon" href="logo.webp" type="image/webp">
+<style>
+:root{--cream:#FCF5E9;--potato:#F4C95D;--potato-d:#E0A92A;--maroon:#5B1A24;--maroon-l:#8A4A52;--pink:#F6C9CD;--line:#E8D5B0;--ok:#2E9E7A;--bad:#C93A2B;--r:16px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--cream);color:var(--maroon);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:0 18px;font-weight:800;background:var(--potato);color:var(--maroon);box-shadow:0 3px 0 var(--potato-d)}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--potato-d)}
+button:disabled{opacity:.45;box-shadow:none;cursor:not-allowed}
+button.alt{background:#fff;border:2px solid var(--line);box-shadow:none}
+button.dark{background:var(--maroon);color:#fff;box-shadow:0 3px 0 #2d0d12}
+input,select,textarea{width:100%;min-height:48px;border:2px solid var(--line);border-radius:14px;padding:8px 12px;background:#fff}
+textarea{min-height:64px;resize:vertical}
+label{display:block;font-weight:700;font-size:14px;margin:12px 0 4px}
+[hidden]{display:none!important}
+header{background:var(--potato);padding:14px 16px 18px;text-align:center;border-bottom:4px solid var(--maroon)}
+header img{width:84px;height:auto;display:block;margin:0 auto 4px}
+header h1{margin:0;font-size:24px;letter-spacing:.3px}
+header p{margin:4px 0 0;font-size:14px}
+main{max-width:560px;margin:0 auto;padding:14px}
+.card{background:#fff;border:2px solid var(--maroon);border-radius:var(--r);padding:14px;margin:14px 0;box-shadow:4px 4px 0 var(--maroon)}
+.card h2{margin:0 0 4px;font-size:18px}
+.step{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--maroon);color:#fff;font-size:14px;margin-right:6px}
+.muted{color:var(--maroon-l);font-size:14px}
+.row{display:flex;gap:8px;align-items:center}
+.grow{flex:1}
+.right{margin-left:auto}
+.seg{display:grid;gap:8px;margin-top:8px}
+.seg.c2{grid-template-columns:1fr 1fr}.seg.c3{grid-template-columns:repeat(3,1fr)}.seg.c4{grid-template-columns:repeat(4,1fr)}
+.seg button{background:#fff;border:2px solid var(--line);box-shadow:none;padding:6px;min-height:52px;line-height:1.15}
+.seg button.on{background:var(--maroon);color:#fff;border-color:var(--maroon)}
+.seg button small{display:block;font-weight:600;font-size:12px;opacity:.85}
+.seg button:disabled{text-decoration:line-through}
+.banner{background:var(--maroon);color:#fff;border-radius:12px;padding:10px 12px;font-weight:700;font-size:14px;margin-top:10px}
+.banner.no{background:#eee;color:var(--maroon-l)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chips button{min-height:40px;font-size:14px;background:#fff;border:2px solid var(--line);box-shadow:none}
+.chips button.on{background:var(--ok);color:#fff;border-color:var(--ok)}
+.line{display:flex;gap:8px;align-items:center;padding:10px 0;border-top:1px dashed var(--line)}
+.line:first-child{border-top:0}
+.line .t{flex:1;font-weight:700}.line .t small{display:block;font-weight:500;color:var(--maroon-l)}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{min-height:38px;width:38px;padding:0;font-size:20px}
+.qty b{min-width:20px;text-align:center}
+.total{display:flex;justify-content:space-between;font-size:20px;font-weight:900;border-top:2px solid var(--maroon);margin-top:8px;padding-top:10px}
+.sub{display:flex;justify-content:space-between;font-size:14px;color:var(--maroon-l)}
+.pay{display:grid;grid-template-columns:1fr;gap:10px;justify-items:center;text-align:center}
+.qrbox{width:min(86%,300px);background:#fff;border-radius:16px;border:2px solid var(--line);padding:12px;text-align:center}.qrbox svg.qr{width:100%;height:auto;display:block;margin:6px auto;border-radius:8px}
+.amt{font-size:30px;font-weight:900;background:var(--potato);border-radius:14px;padding:6px 18px;border:2px solid var(--maroon)}
+.err{color:var(--bad);font-weight:800;min-height:22px;margin:8px 0 0}
+.hint{font-size:13px;color:var(--maroon-l);margin-top:4px}
+.preview{margin-top:8px;max-height:220px;max-width:100%;border-radius:12px;border:2px solid var(--line);display:block}
+.big{font-size:44px;font-weight:900;letter-spacing:4px;text-align:center;background:var(--potato);border:3px dashed var(--maroon);border-radius:16px;padding:8px;margin:10px 0}
+.badge{display:inline-block;border-radius:999px;padding:4px 12px;font-weight:800;font-size:14px}
+.b-m{background:#FFE9A6}.b-s{background:#CDEFE1;color:#14654A}.b-t{background:#F9D1CC;color:#8E2015}
+.sticky{position:sticky;bottom:0;background:linear-gradient(transparent,var(--cream) 30%);padding:14px 0 6px}
+.sticky button{width:100%;min-height:54px;font-size:18px}
+a{color:var(--maroon)}
+footer{text-align:center;font-size:13px;color:var(--maroon-l);padding:8px 14px}
+.spin{display:inline-block;width:16px;height:16px;border:3px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-3px;margin-right:6px}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <img src="logo.webp" alt="POTATAS" width="84" height="81">
+  <h1>Online Order POTATAS</h1>
+  <p>Parking Lot FSKTM, UTHM · 9 &amp; 10 Dis 2026</p>
+</header>
+<main id="app"><div class="card"><span class="spin"></span>Memuatkan menu...</div></main>
+<footer>Group 15 · Stall 7 · IG @potatassss · TikTok @potatassss._</footer>
+
+<script>
+const SB='https://wrrafoaakqmuhuowezji.supabase.co', KEY='sb_publishable_TShDy83oh-zspxcfiwXUYg_ur7-Ltup';
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rm=n=>'RM'+(Math.round(Number(n||0)*100)/100).toFixed(2).replace(/\.00$/,'');
+const DAYLBL={'2026-12-08':'Selasa 8 Dis','2026-12-09':'Rabu 9 Dis','2026-12-10':'Khamis 10 Dis'};
+const dayLabel=d=>DAYLBL[d]||d;
+const tryJ=(k,def)=>{try{return JSON.parse(localStorage.getItem(k))??def}catch{return def}};
+const setJ=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+
+async function rpc(fn,args){
+  const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),20000);
+  try{
+    const r=await fetch(`${SB}/rest/v1/rpc/${fn}`,{method:'POST',signal:ctl.signal,headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(args)});
+    if(!r.ok)return{ok:false,error:'Ralat server ('+r.status+'). Cuba lagi.'};
+    return await r.json();
+  }catch(e){return{ok:false,error:'Tiada internet atau terlalu lambat. Cuba lagi.'}}
+  finally{clearTimeout(t)}
+}
+
+const S={cfg:null,day:'',slot:'',cart:[],add:{kind:'set',flavor:'',drink:'',qty:1,bunga:''},freeBunga:'',fulfil:'pickup',zone:'',loc:'',name:'',phone:'',note:'',ref:'',proof:'',proofName:'',err:'',gps:'',gpsMsg:'',busy:false,view:'form',done:null};
+
+const menuBy=c=>S.cfg.menu.filter(m=>m.category===c);
+const setItem=()=>menuBy('set')[0], drinkItem=()=>menuBy('drink')[0];
+const promoLeft=()=>S.day?(S.cfg.promo_left[S.day]??0):0;
+
+function lines(){ // salinan logik server, untuk paparan sahaja (server yang sahkan harga)
+  const out=[];let pn=promoN();const pc=pn;
+  S.cart.forEach((i,idx)=>{
+    if(i.kind==='set'){
+      const p=setItem().price,k=Math.min(pn,i.qty);pn-=k;
+      if(k){out.push({idx,t:`Set · ${i.flavor}`,s:`Air: ${i.drink} · PROMO`,q:k,u:S.cfg.promo_price});
+        if(i.qty>k)out.push({idx,t:`Set · ${i.flavor}`,s:`Air: ${i.drink}`,q:i.qty-k,u:p,sub:1})}
+      else out.push({idx,t:`Set · ${i.flavor}`,s:`Air: ${i.drink}`,q:i.qty,u:p});
+    }else if(i.kind==='flavor')out.push({idx,t:`Bowl · ${i.flavor}`,q:i.qty,u:menuBy('flavor').find(m=>m.name===i.flavor).price});
+    else if(i.kind==='drink')out.push({idx,t:'Air · '+i.drink,q:i.qty,u:drinkItem().price});
+    else if(i.kind==='bunga')out.push({idx,t:i.bunga,q:i.qty,u:menuBy('bunga').find(m=>m.name===i.bunga).price});
+  });
+  if(pc)out.push({idx:-1,t:'Bunga kecil',s:'percuma promo (1 setiap set promo)',q:pc,u:0});
+  return out;
+}
+const fee=()=>S.fulfil==='delivery'&&S.zone?(S.zone==='tamanu'?S.cfg.fee_tamanu:S.cfg.fee_kampus):0;
+const total=()=>lines().reduce((s,l)=>s+l.q*l.u,0)+fee();
+const bungaPaid=n=>S.cart.filter(i=>i.kind==='bunga'&&i.bunga===n).reduce((s,i)=>s+i.qty,0);
+// Promo untuk SEMUA set dalam order: had baki promo dan stok bunga kecil (sama macam server).
+function promoN(){if(!S.freeBunga)return 0;const sets=S.cart.filter(i=>i.kind==='set').reduce((s,i)=>s+i.qty,0);
+  const b=menuBy('bunga').find(m=>m.name==='Bunga kecil');const bl=b?(b.left==null?99:b.left)-bungaPaid('Bunga kecil'):0;
+  return Math.max(0,Math.min(sets,promoLeft(),bl))}
+const bungaUsed=n=>bungaPaid(n)+(n==='Bunga kecil'?promoN():0);
+
+function missing(){
+  if(!S.day)return'Pilih hari';
+  if(!S.slot)return'Pilih masa ambil';
+  if(!S.cart.length)return'Tambah sekurang-kurangnya satu item';
+  if(S.fulfil==='delivery'&&!S.zone)return'Pilih zon delivery';
+  if(S.fulfil==='delivery'&&S.loc.trim().length<3)return'Isi lokasi hantar';
+  if(S.fulfil==='delivery'&&!S.gps)return'Kongsi pin lokasi GPS (wajib untuk delivery)';
+  if(S.name.trim().length<2)return'Isi nama';
+  if(S.phone.replace(/\D/g,'').length<9)return'Isi no. telefon';
+  if(!S.proof)return'Muat naik screenshot bukti bayaran';
+  return'';
+}
+
+function render(){
+  if(S.view==='done')return renderDone();
+  if(S.view==='status')return renderStatus();
+  if(S.add.drink&&!S.cfg.drinks.includes(S.add.drink))S.add.drink=''; // air yang admin tutup (habis)
+  const c=S.cfg,a=S.add,L=lines(),flav=menuBy('flavor'),drinks=c.drinks,bunga=menuBy('bunga'),set=setItem(),hasSet=S.cart.some(i=>i.kind==='set');
+  const pl=promoLeft();
+  const dayBtns=c.days.map(d=>`<button class="${S.day===d?'on':''}" data-a="day" data-v="${d}">${dayLabel(d)}<small>Promo: baki ${c.promo_left[d]}</small></button>`).join('');
+  const slotLbl=x=>x==='SEKARANG'?'Sekarang (15–20 min)':x.replace('-','–');
+  const nowOpt=(S.day&&c.now_ok&&S.day===c.today)?`<option value="SEKARANG" ${S.slot==='SEKARANG'?'selected':''} ${c.now_left<1?'disabled':''}>⚡ Sekarang (siap 15–20 min)${c.now_left<1?' · Penuh':''}</option>`:'';
+  const slotOpts=S.day?c.slots.map(s=>{const left=c.slot_left[S.day+'|'+s];return`<option value="${s}" ${S.slot===s?'selected':''} ${left<1?'disabled':''}>${s.replace('-','–')} · ${left<1?'Penuh':'baki '+left}</option>`}).join(''):'';
+  const slotSel=S.day?`<select id="slotsel" aria-label="Masa ambil"><option value="" ${S.slot?'':'selected'}>Pilih masa...</option>${nowOpt}${slotOpts}</select>`:'';
+  $('#app').innerHTML=`
+  ${!c.open?'<div class="card"><b>Online order dah ditutup.</b> Jangan buat bayaran. Jumpa kami kat booth!</div>':''}
+
+  <div class="card"><h2><span class="step">1</span>Hari &amp; masa ambil</h2>
+    <div class="seg c2">${dayBtns}</div>
+    ${S.day?`<div style="margin-top:10px">${slotSel}</div>${S.slot==='SEKARANG'?'<div class="hint">Siap dalam 15–20 minit lepas bayaran disahkan.</div>':''}`:'<div class="hint">Pilih hari dulu.</div>'}
+  </div>
+
+  <div class="card"><h2><span class="step">2</span>Pilih menu</h2>
+    <div class="seg c4">${[['set','Set','RM'+set.price*1],['flavor','Bowl',rm(flav[0].price)],['drink','Air',rm(drinkItem().price)],['bunga','Bunga','RM4–5']].map(([k,l,p])=>`<button class="${a.kind===k?'on':''}" data-a="kind" data-v="${k}">${l}<small>${p}</small></button>`).join('')}</div>
+    ${a.kind==='set'||a.kind==='flavor'?`<label>Perisa</label><div class="seg c2">${flav.map(f=>`<button class="${a.flavor===f.name?'on':''}" data-a="flavor" data-v="${esc(f.name)}">${esc(f.name)}</button>`).join('')}</div>`:''}
+    ${a.kind==='set'||a.kind==='drink'?`<label>Air</label><div class="seg c2">${drinks.map(d=>`<button class="${a.drink===d?'on':''}" data-a="drink" data-v="${esc(d)}">${esc(d)}</button>`).join('')}</div>`:''}
+    ${a.kind==='bunga'?`<label>Jenis bunga</label><div class="seg c3">${bunga.map(b=>{const left=(b.left==null?99:b.left)-bungaUsed(b.name);return`<button class="${a.bunga===b.name?'on':''}" data-a="bunga" data-v="${esc(b.name)}" ${left<1?'disabled':''}>${esc(b.name.replace('Bunga ',''))}<small>${rm(b.price)}${left<1?' · habis':''}</small></button>`}).join('')}</div>`:''}
+    <div class="row" style="margin-top:12px"><div class="qty"><button class="alt" data-a="aq" data-v="-1">−</button><b>${a.qty}</b><button class="alt" data-a="aq" data-v="1">+</button></div>
+      <button class="dark grow" data-a="addcart">Tambah</button></div>
+    <div class="err" id="adderr"></div>
+  </div>
+
+  <div class="card"><h2>Pesanan kamu</h2>
+    ${pl>0?`<div class="banner">${hasSet?`PROMO terhad: setiap set jadi RM${c.promo_price} + 1 bunga kecil (tambah RM${c.promo_price-setItem().price} je). Pilihan sahaja. Baki ${pl} set.`:`Promo terhad (25 set pertama): ${pl} set lagi. Setiap set tambah RM${c.promo_price-setItem().price} je dapat 1 bunga kecil.`}</div>`:S.day?'<div class="banner no">Promo dah habis. Bunga dijual berasingan</div>':''}
+    ${hasSet&&pl>0?`<label>Nak promo? Setiap set dapat 1 bunga kecil (pilihan, tekan lagi untuk batal)</label><div class="chips">${bunga.filter(b=>b.name==='Bunga kecil').map(b=>{const left=(b.left==null?99:b.left)-bungaPaid(b.name);return`<button class="${S.freeBunga===b.name?'on':''}" data-a="free" data-v="${esc(b.name)}" ${left<1&&S.freeBunga!==b.name?'disabled':''}>${S.freeBunga===b.name?'✓ Promo '+promoN()+' set':'Guna promo'}${left<1&&S.freeBunga!==b.name?' (bunga kecil habis)':''}</button>`}).join('')}</div>${S.freeBunga&&promoN()<S.cart.filter(i=>i.kind==='set').reduce((s,i)=>s+i.qty,0)?`<div class="hint">${promoN()} set sahaja dapat promo (baki promo / stok bunga kecil terhad).</div>`:''}`:''}
+    <div style="margin-top:8px">${L.length?L.map(l=>`<div class="line"><div class="t">${esc(l.t)}${l.s?`<small>${esc(l.s)}</small>`:''}</div>${l.idx>=0&&!l.sub?`<div class="qty"><button class="alt" data-a="cq" data-i="${l.idx}" data-v="-1">−</button><b>${S.cart[l.idx].qty}</b><button class="alt" data-a="cq" data-i="${l.idx}" data-v="1">+</button></div>`:`<b>×${l.q}</b>`}<b style="min-width:62px;text-align:right">${rm(l.q*l.u)}</b></div>`).join(''):'<div class="muted">Belum ada item.</div>'}</div>
+    ${S.fulfil==='delivery'&&S.zone?`<div class="sub"><span>Yuran delivery</span><span>${rm(fee())}</span></div>`:''}
+    <div class="total"><span>Jumlah</span><span>${rm(total())}</span></div>
+  </div>
+
+  <div class="card"><h2><span class="step">3</span>Ambil atau delivery</h2>
+    <div class="seg c2"><button class="${S.fulfil==='pickup'?'on':''}" data-a="fulfil" data-v="pickup">Ambil kat booth</button><button class="${S.fulfil==='delivery'?'on':''}" data-a="fulfil" data-v="delivery">Delivery</button></div>
+    ${S.fulfil==='delivery'?`<div class="hint" style="margin-top:8px">🛵 Anggaran sampai 10–15 minit selepas siap masak.</div><label>Zon</label><div class="seg c2"><button class="${S.zone==='kampus'?'on':''}" data-a="zone" data-v="kampus">Dalam kampus<small>+${rm(c.fee_kampus)}</small></button><button class="${S.zone==='tamanu'?'on':''}" data-a="zone" data-v="tamanu">Taman Universiti<small>+${rm(c.fee_tamanu)}</small></button></div>
+    <label for="loc">Lokasi hantar (kolej, blok, bilik)</label><input id="loc" data-f="loc" value="${esc(S.loc)}" maxlength="120" autocomplete="off">
+    <div style="margin-top:10px">${S.gps?`<div class="muted">✓ Pin lokasi GPS dikongsi. Rider akan nampak di peta.</div><button type="button" class="alt" data-a="gpsclear" style="margin-top:6px">Buang pin GPS</button>`:`<button type="button" class="alt" data-a="gps">📍 Kongsi pin lokasi GPS (wajib)</button>`}${S.gpsMsg?`<div class="hint" style="color:#b3261e">${esc(S.gpsMsg)}</div>`:`<div class="hint">Wajib untuk delivery. Rider guna pin ni untuk cari awak.</div>`}</div>`:''}
+  </div>
+
+  <div class="card"><h2><span class="step">4</span>Maklumat kamu</h2>
+    <label for="nm">Nama</label><input id="nm" data-f="name" value="${esc(S.name)}" maxlength="60" autocomplete="name">
+    <label for="ph">No. telefon</label><input id="ph" data-f="phone" value="${esc(S.phone)}" inputmode="tel" maxlength="16" autocomplete="tel" placeholder="01x-xxxxxxx">
+    <label for="nt">Nota (tak wajib)</label><textarea id="nt" data-f="note" maxlength="200" placeholder="cth: kurang pedas">${esc(S.note)}</textarea>
+  </div>
+
+  ${c.open?`
+  <div class="card"><h2><span class="step">5</span>Bayar guna Touch 'n Go</h2>
+    <div class="pay">
+      <div class="muted">Scan QR dan bayar tepat:</div>
+      <div class="amt">${rm(total())}</div>
+      <div class="qrbox"><div class="muted" style="font-weight:800">Touch &#39;n Go eWallet</div><svg class="qr" id="qrsvg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="QR Touch n Go, Ahmad Fadhil bin Rosli" shape-rendering="crispEdges"></svg><div style="font-weight:800">AHMAD FADHIL BIN ROSLI</div><div class="muted" style="font-size:12px">MALAYSIA NATIONAL QR</div></div>
+      <div class="muted">Boleh scan guna mana-mana app bank atau e-wallet.</div>
+    </div>
+    <label for="pf">Screenshot bukti bayaran (wajib)</label>
+    <input id="pf" type="file" accept="image/*">
+    <div id="pfmsg" class="hint">${S.proof?'Gambar sedia: '+esc(S.proofName):'Ambil screenshot lepas bayar berjaya.'}</div>
+    ${S.proof?`<img class="preview" src="${S.proof}" alt="Bukti bayaran">`:''}
+  </div>
+  `:`
+  <div class="card"><h2><span class="step">5</span>Bayaran ditutup</h2>
+    <div class="err" style="display:block"><b>Online order dah ditutup. Jangan buat bayaran.</b></div>
+    <div class="muted" style="margin-top:8px">QR bayaran dimatikan supaya tak ada yang terbayar tanpa order. Kalau awak dah terlanjur bayar, hubungi kami dengan screenshot bukti untuk dapat refund.</div>
+  </div>
+  `}
+
+  <div class="err" id="err">${esc(S.err)}</div>
+  <div class="sticky"><button class="dark" data-a="submit" ${S.busy||!c.open?'disabled':''}>${S.busy?'<span class="spin"></span>Menghantar...':'Hantar order · '+rm(total())}</button>
+    <div class="hint" style="text-align:center" id="miss">${esc(missing())}</div></div>`;
+  drawQR();
+}
+
+function drawQR(){const el=document.getElementById('qrsvg');if(!el||el.firstChild)return;const n=37,q=4,b=atob('/q9rs/wTw0IQbrgsCrt11nIF26nm0i7BGFgFB/qqqq/gBR3sAPK9lizta1qkk2fmjO0l884Ygkpmi5DE2IyUEkv8UCmkMb4gkkliqt1ClygOYksuuHM8A4hnkgnltkgFk1qQ2Wln3Btd81qrs48g6pIK48ntkxgskPqnlGlJ13/kH6dV0v0AdU8UY/nk+mswTUExErp8DU+11msk1m6nN6hhBUMqkl/qs+kkgA==');let p='';
+  for(let y=0;y<n;y++){let x=0;while(x<n){const i=y*n+x;if((b.charCodeAt(i>>3)>>(7-(i&7)))&1){const x0=x;while(x<n&&(b.charCodeAt((y*n+x)>>3)>>(7-((y*n+x)&7)))&1)x++;p+='M'+x0+' '+y+'h'+(x-x0)+'v1h-'+(x-x0)+'z'}else x++}}
+  el.setAttribute('viewBox','0 0 '+(n+2*q)+' '+(n+2*q));el.innerHTML='<rect width="100%" height="100%" fill="#fff"/><path transform="translate('+q+' '+q+')" fill="#EE2F6B" d="'+p+'"/>'}
+
+function renderDone(){
+  const d=S.done;
+  $('#app').innerHTML=`<div class="card"><h2>Order diterima</h2>
+    <div class="muted">Simpan kod ni. Kami akan semak bayaran kamu.</div>
+    <div class="big">${esc(d.code)}</div>
+    <div id="stbox"></div>
+    <div class="row" style="margin-top:12px"><button class="alt grow" data-a="newform">Order lagi</button><button class="dark grow" data-a="refresh">Semak sekarang</button></div></div>`;
+  loadStatus(d.code,d.phone,$('#stbox'));
+}
+function renderStatus(){
+  const sv=tryJ('potatas_last',{code:'',phone:''});
+  $('#app').innerHTML=`<div class="card"><h2>Semak status order</h2>
+    <label for="sc">Kod order</label><input id="sc" value="${esc(sv.code)}" maxlength="8" autocapitalize="characters" autocomplete="off">
+    <label for="sp">No. telefon</label><input id="sp" value="${esc(sv.phone)}" inputmode="tel" maxlength="16">
+    <div class="row" style="margin-top:12px"><button class="alt grow" data-a="back">Balik</button><button class="dark grow" data-a="check">Semak</button></div>
+    <div id="stbox" style="margin-top:12px"></div></div>`;
+  if(sv.code&&sv.phone)loadStatus(sv.code,sv.phone,$('#stbox'));
+}
+async function loadStatus(code,phone,box){
+  box.innerHTML='<span class="spin"></span>Menyemak...';
+  const r=await rpc('pre_status',{p_code:code,p_phone:phone});
+  if(!r.ok){box.innerHTML=`<div class="err">${esc(r.error)}</div>`;return}
+  const items=r.items.map(i=>`<div>${i.qty}× ${i.kind==='set'?'Set · ':i.kind==='flavor'?'Bowl · ':''}${esc(i.flavor||i.name)}${i.line_note?` <small>(${esc(i.line_note)})</small>`:''}</div>`).join('');
+  let st;
+  if(r.status==='menunggu')st='<span class="badge b-m">Menunggu semakan bayaran</span><div class="hint">Biasanya sekejap sahaja. Tekan "Semak sekarang" untuk kemas kini.</div>';
+  else if(r.status==='tolak')st=`<span class="badge b-t">Bayaran ditolak</span><div class="err">${esc(r.reject_reason||'')}</div><div class="hint">Buat order baru dengan bukti yang betul, atau DM IG @potatassss.</div>`;
+  else{const k={baru:'Diterima, dalam beratur',disediakan:'Sedang disediakan',siap:'SIAP! Boleh ambil / sedang dihantar',selesai:'Dah selesai. Terima kasih!',batal:'Dibatalkan'}[r.kitchen_status]||'Bayaran disahkan';
+    st=`<span class="badge b-s">Bayaran disahkan</span><div class="big" style="font-size:36px">No. order ${esc(r.code)}</div><div style="text-align:center;font-weight:800">${k}</div>${r.kitchen_status==='disediakan'?`<div class="hint" style="text-align:center">Order mungkin dah siap, cuma kami tengah sibuk dan belum kemas kini status. ${r.fulfil==='delivery'?'Rider akan hantar secepat mungkin.':'Boleh datang ke booth dan tunjuk kod order.'}</div>`:''}`}
+  box.innerHTML=`<div><b>${esc(r.name)}</b> · ${dayLabel(r.day)} · ${esc(r.slot==='SEKARANG'?'Sekarang (15–20 min)':r.slot.replace('-','–'))} · ${r.fulfil==='delivery'?'Delivery':'Ambil kat booth'}</div><div style="margin:8px 0">${items}</div><div><b>${rm(r.total)}</b></div><div style="margin-top:10px">${st}</div>`;
+}
+
+/* compress screenshot */
+async function compress(file){
+  const bmp=await createImageBitmap(file);
+  let max=1280,q=.72,out='';
+  for(let i=0;i<6;i++){
+    const sc=Math.min(1,max/Math.max(bmp.width,bmp.height));
+    const cv=document.createElement('canvas');cv.width=Math.round(bmp.width*sc);cv.height=Math.round(bmp.height*sc);
+    cv.getContext('2d').drawImage(bmp,0,0,cv.width,cv.height);
+    out=cv.toDataURL('image/jpeg',q);
+    if(out.length<560000)return out;
+    q-=.1;max-=200;
+  }
+  return out;
+}
+
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v;
+  if(a==='day'){S.day=v;if(S.slot==='SEKARANG'){if(v!==S.cfg.today||!S.cfg.now_ok)S.slot=''}else if(S.slot&&S.cfg.slot_left[v+'|'+S.slot]<1)S.slot='';render()}
+  else if(a==='slot'){S.slot=v;render()}
+  else if(a==='kind'){S.add.kind=v;render()}
+  else if(a==='flavor'){S.add.flavor=v;render()}
+  else if(a==='drink'){S.add.drink=v;render()}
+  else if(a==='bunga'){S.add.bunga=v;render()}
+  else if(a==='aq'){S.add.qty=Math.max(1,Math.min(20,S.add.qty+Number(v)));render()}
+  else if(a==='addcart'){
+    const d=S.add,k=d.kind;let msg='';
+    if((k==='set'||k==='flavor')&&!d.flavor)msg='Pilih perisa';
+    else if((k==='set'||k==='drink')&&!d.drink)msg='Pilih air';
+    else if(k==='bunga'&&!d.bunga)msg='Pilih bunga';
+    if(msg){$('#adderr').textContent=msg;return}
+    const same=S.cart.find(i=>i.kind===k&&(k==='bunga'?i.bunga===d.bunga:(i.flavor===(k==='drink'?'':d.flavor)&&i.drink===(k==='flavor'?'':d.drink))));
+    if(same)same.qty=Math.min(20,same.qty+d.qty);else S.cart.push({kind:k,flavor:k==='drink'||k==='bunga'?'':d.flavor,drink:k==='flavor'||k==='bunga'?'':d.drink,bunga:k==='bunga'?d.bunga:'',qty:d.qty});
+    S.add.qty=1;render();
+  }
+  else if(a==='cq'){const i=S.cart[Number(b.dataset.i)];i.qty+=Number(v);if(i.qty<1)S.cart.splice(Number(b.dataset.i),1);if(!S.cart.some(x=>x.kind==='set'))S.freeBunga='';render()}
+  else if(a==='free'){S.freeBunga=S.freeBunga===v?'':v;render()}
+  else if(a==='fulfil'){S.fulfil=v;if(v==='pickup'){S.zone='';}render()}
+  else if(a==='zone'){S.zone=v;render()}
+  else if(a==='gostatus'){S.view='status';render()}
+  else if(a==='back'){S.view='form';render()}
+  else if(a==='check'){const c=$('#sc').value,p=$('#sp').value;setJ('potatas_last',{code:c,phone:p});loadStatus(c,p,$('#stbox'))}
+  else if(a==='refresh'){loadStatus(S.done.code,S.done.phone,$('#stbox'))}
+  else if(a==='gps'){
+    if(!navigator.geolocation){S.gpsMsg='Browser tak support GPS. Isi lokasi secara tulisan.';render();return}
+    S.gpsMsg='';b.disabled=true;b.textContent='Mencari lokasi...';
+    navigator.geolocation.getCurrentPosition(pos=>{S.gps=pos.coords.latitude.toFixed(6)+','+pos.coords.longitude.toFixed(6);S.gpsMsg='';render()},
+      err=>{S.gps='';S.gpsMsg=err&&err.code===1?'Kebenaran lokasi ditolak. Isi lokasi secara tulisan.':'Tak dapat lokasi. Cuba lagi atau isi secara tulisan.';render()},
+      {enableHighAccuracy:true,timeout:15000,maximumAge:30000});
+  }
+  else if(a==='gpsclear'){S.gps='';S.gpsMsg='';render()}
+  else if(a==='newform'){S.gps='';S.gpsMsg='';S.view='form';S.cart=[];S.freeBunga='';S.ref='';S.proof='';S.proofName='';S.err='';load().then(render)}
+  else if(a==='submit')submit();
+});
+document.addEventListener('input',e=>{
+  const f=e.target.dataset&&e.target.dataset.f;if(!f)return;S[f]=e.target.value;
+  const m=$('#miss');if(m)m.textContent=missing();
+});
+document.addEventListener('change',async e=>{
+  if(e.target.id==='slotsel'){S.slot=e.target.value;render();return}
+  if(e.target.id!=='pf')return;const file=e.target.files[0];if(!file)return;
+  $('#pfmsg').innerHTML='<span class="spin"></span>Memproses gambar...';
+  try{S.proof=await compress(file);S.proofName=file.name||'gambar';S.err='';}catch{S.proof='';S.err='Gambar tak boleh dibaca. Cuba screenshot lain.'}
+  render();
+});
+
+async function submit(){
+  const m=missing();if(m){S.err=m;render();return}
+  S.busy=true;S.err='';render();
+  const items=S.cart.map(i=>i.kind==='set'?{kind:'set',flavor:i.flavor,drink:i.drink,qty:i.qty}:i.kind==='flavor'?{kind:'flavor',name:i.flavor,qty:i.qty}:i.kind==='drink'?{kind:'drink',drink:i.drink,qty:i.qty}:{kind:'bunga',name:i.bunga,qty:i.qty});
+  const r=await rpc('pre_submit',{p:{day:S.day,slot:S.slot,name:S.name.trim(),phone:S.phone,fulfil:S.fulfil,zone:S.zone,location:S.loc,gps:S.fulfil==='delivery'?S.gps:'',note:S.note,items,free_bunga:S.freeBunga,proof:S.proof}});
+  S.busy=false;
+  if(!r.ok){S.err=r.error;await load();render();window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});return}
+  setJ('potatas_last',{code:r.code,phone:S.phone});
+  S.done={code:r.code,phone:S.phone,total:r.total};S.view='done';render();window.scrollTo(0,0);
+}
+
+async function load(){
+  const c=await rpc('pre_config',{});
+  if(!c.ok){$('#app').innerHTML=`<div class="card"><b>Tak dapat sambung.</b><div class="err">${esc(c.error||'')}</div><button data-a="newform">Cuba lagi</button></div>`;return false}
+  S.cfg=c;
+  if(S.day&&!c.days.includes(S.day))S.day='';
+  if(!S.add.flavor)S.add.flavor='';return true;
+}
+async function refreshOpen(){
+  if(!S.cfg||S.view==='done'||S.view==='status'||S.busy)return;
+  try{const c=await rpc('pre_config',{});
+    if(c&&c.ok){const was=!!S.cfg.open;S.cfg=c;if(was!==!!c.open)render()}}catch{}
+}
+setInterval(()=>{if(!document.hidden)refreshOpen()},15000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshOpen()});
+(async()=>{
+  if(await load()){
+    if(location.hash==='#status')S.view='status';
+    render();
+  }
+})();
+</script>
+</body>
+</html>
